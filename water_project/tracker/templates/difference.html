@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Difference</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card p-4 shadow">
+
+        <h2 class="text-center">Check Water Difference</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Date 1</label>
+            <input type="date" name="date1" class="form-control mb-3">
+
+            <label>Date 2</label>
+            <input type="date" name="date2" class="form-control mb-3">
+
+            <button class="btn btn-primary w-100">Check</button>
+        </form>
+
+        {% if result %}
+        <div class="alert alert-success mt-3 text-center">
+            Difference: {{ result }} ml
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
